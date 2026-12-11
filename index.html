@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicação que consome a AwesomeAPI de cotação de moedas: cotações em tempo real, conversor e gráfico histórico.">
+  <title>Cotação de Moedas — integração com API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>💱 Cotação de Moedas</h1>
+      <p>Dados em tempo real via <strong>AwesomeAPI</strong> (API REST pública)</p>
+    </div>
+    <div class="header-actions">
+      <span class="status" id="api-status" role="status">Conectando à API…</span>
+      <button class="btn" id="refresh" type="button">↻ Atualizar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="alert" id="error-alert" role="alert" hidden></p>
+
+    <!-- Cotações principais -->
+    <section aria-label="Cotações principais">
+      <div class="cards" id="quote-cards">
+        <p class="loading">Carregando cotações…</p>
+      </div>
+      <p class="updated" id="updated-at"></p>
+    </section>
+
+    <div class="grid">
+      <!-- Conversor -->
+      <section class="panel" aria-label="Conversor de moedas">
+        <h2>Conversor</h2>
+        <label>Valor
+          <input id="amount" type="number" min="0" step="any" value="100" inputmode="decimal">
+        </label>
+        <div class="converter-row">
+          <label>De
+            <select id="from-currency"></select>
+          </label>
+          <button class="swap" id="swap" type="button" aria-label="Inverter moedas">⇄</button>
+          <label>Para
+            <select id="to-currency"></select>
+          </label>
+        </div>
+        <p class="result" id="conversion-result">—</p>
+        <p class="rate-info" id="rate-info"></p>
+      </section>
+
+      <!-- Histórico -->
+      <section class="panel" aria-label="Gráfico histórico">
+        <div class="panel-header">
+          <h2>Histórico — <span id="chart-pair">USD/BRL</span></h2>
+          <select id="chart-currency" aria-label="Moeda do gráfico"></select>
+        </div>
+        <canvas id="history-chart" height="240"></canvas>
+        <p class="chart-info" id="chart-info">Carregando histórico de 30 dias…</p>
+      </section>
+    </div>
+
+    <!-- Tabela completa -->
+    <section class="panel" aria-label="Tabela de cotações">
+      <h2>Todas as cotações</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Moeda</th><th>Compra</th><th>Venda</th><th>Máxima</th><th>Mínima</th><th>Variação</th></tr>
+          </thead>
+          <tbody id="quote-table">
+            <tr><td colspan="6" class="loading">Carregando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Projeto de portfólio — integração com a
+    <a href="https://docs.awesomeapi.com.br/api-de-moedas" target="_blank" rel="noopener">AwesomeAPI de Moedas</a>.
+    Cotações com cache de 1 minuto na API pública; não use para decisões financeiras.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
